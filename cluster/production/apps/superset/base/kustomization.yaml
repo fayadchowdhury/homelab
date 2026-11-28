@@ -10,6 +10,7 @@ resources:
 - superset-db-credentials-secret.yaml
 - superset-admin-user-secret.yaml
 - superset-trino-uri-secret.yaml
-- superset-db-init-job-serviceaccount.yaml
-- superset-db-init-job.yaml
+- db-role-secret.yaml
+- db-role.yaml
+- db.yaml
 - superset.yaml

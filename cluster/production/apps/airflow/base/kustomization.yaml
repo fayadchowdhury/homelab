@@ -5,9 +5,9 @@ resources:
 - httproute.yaml
 - httpsroute.yaml
 - rustfs-connection-secret.yaml
-- metadata-db-airflow-credentials-secret.yaml
-- metadata-db-init-job-serviceaccount.yaml
-- metadata-db-init-job.yaml
+- metadata-db-role-secret.yaml
+- metadata-db-role.yaml
+- metadata-db.yaml
 - metadata-db-secret.yaml
 - create-rustfs-log-bucket.yaml
 - rustfs-credentials-secret.yaml

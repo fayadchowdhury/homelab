@@ -1,0 +1,16 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: polaris
+  namespace: cnpg-pods
+spec:
+  cluster:
+    name: postgres-cluster
+  name: polaris
+  owner: polaris
+  encoding: UTF8
+  template: template0
+  databaseReclaimPolicy: retain
+  schemas:
+    - name: polaris_schema
+      owner: polaris

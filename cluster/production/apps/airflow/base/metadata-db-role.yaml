@@ -1,0 +1,16 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: airflow
+  namespace: cnpg-pods
+spec:
+  cluster:
+    name: postgres-cluster
+  name: airflow
+  login: true
+  superuser: false
+  createdb: false
+  createrole: false
+  passwordSecret:
+    name: airflow-db-role-credentials
+  databaseRoleReclaimPolicy: retain

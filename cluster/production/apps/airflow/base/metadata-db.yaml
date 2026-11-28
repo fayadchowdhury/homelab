@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: airflow
+  namespace: cnpg-pods
+spec:
+  cluster:
+    name: postgres-cluster
+  name: airflow
+  owner: airflow
+  encoding: UTF8
+  template: template0
+  databaseReclaimPolicy: retain

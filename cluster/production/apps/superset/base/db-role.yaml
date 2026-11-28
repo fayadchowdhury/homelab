@@ -1,0 +1,16 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: superset
+  namespace: cnpg-pods
+spec:
+  cluster:
+    name: postgres-cluster
+  name: superset
+  login: true
+  superuser: false
+  createdb: false
+  createrole: false
+  passwordSecret:
+    name: superset-db-role-credentials
+  databaseRoleReclaimPolicy: retain
