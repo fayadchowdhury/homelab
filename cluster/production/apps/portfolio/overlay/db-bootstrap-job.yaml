@@ -1,0 +1,64 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: portfolio-bootstrap
+  namespace: portfolio
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  backoffLimit: 6
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      nodeSelector:
+        role/apps: "true"
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      initContainers:
+        - name: wait-for-db
+          image: postgres:16-alpine
+          env: &db
+            - name: PGHOST
+              valueFrom:
+                secretKeyRef:
+                  name: portfolio-secret
+                  key: DB_HOST
+            - name: PGPORT
+              valueFrom:
+                secretKeyRef:
+                  name: portfolio-secret
+                  key: DB_PORT
+            - name: PGDATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: portfolio-secret
+                  key: DB_DATABASE
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: portfolio-secret
+                  key: DB_USER
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: portfolio-secret
+                  key: DB_PASSWORD
+          command:
+            - /bin/sh
+            - -c
+            - |
+              until [ "$(psql -Atc "SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname = 'public'" 2>/dev/null)" = "$PGUSER" ]; do
+                echo "waiting for database and schema..."; sleep 5
+              done
+      containers:
+        - name: seed
+          image: postgres:16-alpine
+          env: *db
+          command: ["psql", "-v", "ON_ERROR_STOP=1", "-1", "-f", "/sql/seed.sql"]
+          volumeMounts:
+            - name: sql
+              mountPath: /sql
+      volumes:
+        - name: sql
+          configMap:
+            name: portfolio-seed
