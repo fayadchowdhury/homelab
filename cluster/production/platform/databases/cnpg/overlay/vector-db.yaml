@@ -1,0 +1,18 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: vector-db
+  namespace: cnpg-pods
+spec:
+  cluster:
+    name: postgres-cluster
+  name: vector-db
+  owner: vector-role
+  encoding: UTF8
+  template: template0
+  databaseReclaimPolicy: retain
+  extensions:
+    - name: vector
+  schemas:
+    - name: public
+      owner: vector-role
